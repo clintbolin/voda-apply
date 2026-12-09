@@ -58,6 +58,7 @@
   #thanks h3{border:0;font-size:24px}
   footer{color:var(--muted);font-size:12px;text-align:center;margin:20px 0 40px}
   .print-only{display:none}
+  body.submitted #appForm, body.submitted .toolbar{display:none}
 
   /* ======= PRINT: a clean paper application ======= */
   @media print{
@@ -66,6 +67,7 @@
     .wrap{max-width:none;padding:0}
     .toolbar,.no-print,.errbox,#thanks,footer .no-print{display:none!important}
     .print-only{display:block}
+    body.submitted #appForm{display:block!important}
     header.letterhead,section.card,.title-bar{box-shadow:none;border-radius:0}
     header.letterhead{border:0;border-bottom:3px solid var(--navy);padding:0 0 8px}
     .title-bar{background:none;color:var(--navy);padding:8px 0 0;margin:6px 0}
@@ -108,6 +110,8 @@
     <button type="button" class="btn secondary" id="printBlank">🖨 Print blank application</button>
     <button type="button" class="btn secondary" id="printFilled">Print what I've filled in</button>
   </div>
+
+  <div id="submittedNote" class="print-only" style="font-size:10pt;font-weight:600;margin:4px 0"></div>
 
   <div id="errbox" class="errbox" role="alert"></div>
 
@@ -395,8 +399,8 @@ form.addEventListener("submit", async (e)=>{
     const out=await res.json();
     if(!out.ok) throw new Error(out.error||"Unknown error");
     clearDraft();
-    form.style.display="none";
-    document.querySelectorAll(".toolbar").forEach(t=>t.style.display="none");
+    document.body.classList.add("submitted");
+    document.getElementById("submittedNote").textContent="Submitted online on "+new Date().toLocaleString();
     document.getElementById("thanks").style.display="block";
     window.scrollTo({top:0,behavior:"smooth"});
   }catch(err){
