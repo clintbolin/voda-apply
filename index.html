@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employment Application · Voda Cleaning &amp; Restoration of Tucson</title>
+<style>
+  /* ======= SETTINGS YOU MAY WANT TO CHANGE: brand colors ======= */
+  :root{
+    --navy:#0b2e4f;      /* main brand color */
+    --accent:#1d8fd1;    /* buttons / highlights */
+    --ink:#1b2430;
+    --muted:#5b6675;
+    --line:#cfd6df;
+    --bg:#f3f6f9;
+    --card:#ffffff;
+    --err:#c0392b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45;font-size:16px}
+  .wrap{max-width:860px;margin:0 auto;padding:16px}
+  header.letterhead{display:flex;align-items:center;gap:16px;background:var(--card);border-top:6px solid var(--navy);border-radius:10px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  header.letterhead img{height:64px;width:auto}
+  .lh-text h1{margin:0;font-size:20px;color:var(--navy)}
+  .lh-text .addr{margin:2px 0 0;color:var(--muted);font-size:13px}
+  .title-bar{margin:16px 0 0;background:var(--navy);color:#fff;border-radius:10px;padding:14px 20px}
+  .title-bar h2{margin:0;font-size:22px;letter-spacing:.3px}
+  .title-bar p{margin:6px 0 0;font-size:14px;opacity:.9}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  .btn{appearance:none;border:0;border-radius:8px;padding:11px 18px;font-size:15px;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+  .btn.secondary{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  section.card{background:var(--card);border-radius:10px;padding:18px 20px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  section.card h3{margin:0 0 4px;font-size:17px;color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:6px}
+  .hint{color:var(--muted);font-size:13px;margin:6px 0 10px}
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px 14px;margin-top:10px}
+  .c6{grid-column:span 6}.c4{grid-column:span 4}.c3{grid-column:span 3}.c2{grid-column:span 2}.c1{grid-column:span 1}
+  @media (max-width:640px){.c4,.c3,.c2{grid-column:span 6}.c1{grid-column:span 3}}
+  label.f{display:block;font-size:13px;font-weight:600;color:var(--ink)}
+  label.f .req{color:var(--err)}
+  input[type=text],input[type=email],input[type=tel],textarea{width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:6px;font-size:16px;font-family:inherit;background:#fff}
+  textarea{min-height:76px;resize:vertical}
+  input:focus,textarea:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+  fieldset{border:0;margin:0;padding:0}
+  legend{font-size:13px;font-weight:600;padding:0;margin-bottom:4px}
+  .opts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:4px}
+  .opts label{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:400}
+  .opts input{width:18px;height:18px;accent-color:var(--navy)}
+  .sub{border:1px dashed var(--line);border-radius:8px;padding:12px 14px;margin-top:14px}
+  .sub h4{margin:0;font-size:14px;color:var(--navy)}
+  .legal{font-size:13.5px;color:#2d3744;background:#f7f9fb;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  .legal p{margin:0 0 8px}
+  .invalid{border-color:var(--err)!important;background:#fff6f5!important}
+  fieldset.invalid{outline:1.5px solid var(--err);outline-offset:4px;border-radius:4px;background:transparent!important}
+  .errbox{display:none;background:#fdecea;color:var(--err);border:1px solid #f5c6c0;border-radius:8px;padding:10px 14px;margin:10px 0;font-weight:600}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  #thanks{display:none;text-align:center;padding:40px 20px}
+  #thanks h3{border:0;font-size:24px}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin:20px 0 40px}
+  .print-only{display:none}
+
+  /* ======= PRINT: a clean paper application ======= */
+  @media print{
+    @page{size:letter;margin:0.5in}
+    body{background:#fff;font-size:11pt}
+    .wrap{max-width:none;padding:0}
+    .toolbar,.no-print,.errbox,#thanks,footer .no-print{display:none!important}
+    .print-only{display:block}
+    header.letterhead,section.card,.title-bar{box-shadow:none;border-radius:0}
+    header.letterhead{border:0;border-bottom:3px solid var(--navy);padding:0 0 8px}
+    .title-bar{background:none;color:var(--navy);padding:8px 0 0;margin:6px 0}
+    .title-bar p{display:none}
+    section.card{padding:6px 0;margin:6px 0}
+    section.card h3{break-after:avoid}
+    .grid > *{break-inside:avoid}
+    .legal{break-inside:avoid}
+    .sub{break-inside:avoid;padding:6px 10px}
+    .hint{display:none}
+    .grid{gap:6px 14px;margin-top:6px}
+        .c6{grid-column:span 6}.c4{grid-column:span 4}.c3{grid-column:span 3}.c2{grid-column:span 2}.c1{grid-column:span 1}
+    input[type=text],input[type=email],input[type=tel]{border:0;border-bottom:1px solid #555;border-radius:0;padding:4px 2px;height:24px;font-size:11pt}
+    textarea{border:1px solid #555;border-radius:0;min-height:60px;resize:none;font-size:11pt}
+    ::placeholder{color:transparent}
+    .opts label{font-size:10.5pt}
+    .opts input{width:13px;height:13px}
+    * {-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="letterhead">
+    <!-- Upload your logo to the repo as logo.png (it hides itself if missing) -->
+    <img src="logo.png" alt="Voda Cleaning &amp; Restoration of Tucson" onerror="this.style.display='none'">
+    <div class="lh-text">
+      <h1>Voda Cleaning &amp; Restoration of Tucson</h1>
+      <p class="addr">1918 W Price St, Tucson, AZ 85705 · 520-571-3897 · tucsonadmin@myvoda.com · ROC #355789</p>
+    </div>
+  </header>
+
+  <div class="title-bar">
+    <h2>Employment Application</h2>
+    <p>Thanks for your interest in joining our team! We help Tucson homeowners and businesses recover from water, fire and mold damage, and we're always looking for dependable, hard-working people who take pride in doing the job right. Fill this out online in about 10 minutes, or print it and bring it to our office.</p>
+  </div>
+
+  <div class="toolbar no-print">
+    <button type="button" class="btn secondary" id="printBlank">🖨 Print blank application</button>
+    <button type="button" class="btn secondary" id="printFilled">Print what I've filled in</button>
+  </div>
+
+  <div id="errbox" class="errbox" role="alert"></div>
+
+  <form id="appForm" novalidate>
+    <!-- spam trap: real people never see or fill this -->
+    <div class="hp" aria-hidden="true"><label>Leave blank<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <!-- ===== 1. POSITION ===== -->
+    <section class="card">
+      <h3>1. Position</h3>
+      <div class="grid">
+        <!-- ===== SETTINGS: edit positions here ===== -->
+        <fieldset class="c6" data-required="Position applying for">
+          <legend>Position(s) applying for <span class="req" style="color:var(--err)">*</span></legend>
+          <div class="opts">
+            <label><input type="checkbox" name="position" value="Mitigation Technician"> Mitigation Technician</label>
+            <label><input type="checkbox" name="position" value="Reconstruction Technician"> Reconstruction Technician</label>
+            <label><input type="checkbox" name="position" value="Cleaning Technician"> Cleaning Technician</label>
+            <label><input type="checkbox" name="position" value="Office / Admin"> Office / Admin</label>
+            <label><input type="checkbox" name="position" value="Other"> Other</label>
+          </div>
+        </fieldset>
+        <label class="f c3">If Other, which position?<input type="text" name="positionOther"></label>
+        <fieldset class="c3" data-required="Employment type">
+          <legend>Employment type <span class="req" style="color:var(--err)">*</span></legend>
+          <div class="opts">
+            <label><input type="radio" name="employmentType" value="Full-time"> Full-time</label>
+            <label><input type="radio" name="employmentType" value="Part-time"> Part-time</label>
+            <label><input type="radio" name="employmentType" value="Either"> Either</label>
+          </div>
+        </fieldset>
+        <label class="f c2">Date available to start <span class="req">*</span><input type="text" name="startDate" placeholder="MM/DD/YYYY" required></label>
+        <label class="f c2">Desired pay<input type="text" name="desiredPay" placeholder="e.g. $20/hr"></label>
+        <label class="f c2">How did you hear about us?<input type="text" name="referralSource" placeholder="Indeed, friend, truck, etc."></label>
+      </div>
+    </section>
+
+    <!-- ===== 2. CONTACT INFO ===== -->
+    <section class="card">
+      <h3>2. Your Information</h3>
+      <div class="grid">
+        <label class="f c3">First name <span class="req">*</span><input type="text" name="firstName" autocomplete="given-name" required></label>
+        <label class="f c3">Last name <span class="req">*</span><input type="text" name="lastName" autocomplete="family-name" required></label>
+        <label class="f c3">Phone <span class="req">*</span><input type="tel" name="phone" autocomplete="tel" required></label>
+        <label class="f c3">Email <span class="req">*</span><input type="email" name="email" autocomplete="email" required></label>
+        <label class="f c6">Street address<input type="text" name="street" autocomplete="street-address"></label>
+        <label class="f c3">City<input type="text" name="city" autocomplete="address-level2"></label>
+        <label class="f c1">State<input type="text" name="state" value="AZ" autocomplete="address-level1"></label>
+        <label class="f c2">ZIP<input type="text" name="zip" autocomplete="postal-code" inputmode="numeric"></label>
+      </div>
+    </section>
+
+    <!-- ===== 3. ELIGIBILITY & AVAILABILITY ===== -->
+    <section class="card">
+      <h3>3. Eligibility &amp; Availability</h3>
+      <div class="grid">
+        <fieldset class="c3" data-required="Are you 18 or older?">
+          <legend>Are you 18 years of age or older? <span class="req" style="color:var(--err)">*</span></legend>
+          <div class="opts"><label><input type="radio" name="over18" value="Yes"> Yes</label><label><input type="radio" name="over18" value="No"> No</label></div>
+        </fieldset>
+        <fieldset class="c3" data-required="Authorized to work in the U.S.">
+          <legend>Are you legally authorized to work in the U.S.? <span class="req" style="color:var(--err)">*</span></legend>
+          <div class="opts"><label><input type="radio" name="workAuthorized" value="Yes"> Yes</label><label><input type="radio" name="workAuthorized" value="No"> No</label></div>
+        </fieldset>
+        <fieldset class="c3" data-required="Valid driver's license">
+          <legend>Do you have a valid driver's license? <span class="req" style="color:var(--err)">*</span></legend>
+          <div class="opts"><label><input type="radio" name="driversLicense" value="Yes"> Yes</label><label><input type="radio" name="driversLicense" value="No"> No</label></div>
+        </fieldset>
+        <fieldset class="c3">
+          <legend>Are you willing to take part in an after-hours / weekend on-call rotation?</legend>
+          <div class="opts"><label><input type="radio" name="onCall" value="Yes"> Yes</label><label><input type="radio" name="onCall" value="No"> No</label><label><input type="radio" name="onCall" value="Maybe"> Let's discuss</label></div>
+        </fieldset>
+        <fieldset class="c6">
+          <legend>Days you are available to work</legend>
+          <div class="opts">
+            <label><input type="checkbox" name="daysAvailable" value="Mon"> Mon</label>
+            <label><input type="checkbox" name="daysAvailable" value="Tue"> Tue</label>
+            <label><input type="checkbox" name="daysAvailable" value="Wed"> Wed</label>
+            <label><input type="checkbox" name="daysAvailable" value="Thu"> Thu</label>
+            <label><input type="checkbox" name="daysAvailable" value="Fri"> Fri</label>
+            <label><input type="checkbox" name="daysAvailable" value="Sat"> Sat</label>
+            <label><input type="checkbox" name="daysAvailable" value="Sun"> Sun</label>
+          </div>
+        </fieldset>
+        <fieldset class="c6">
+          <legend>Can you perform the essential functions of the job you're applying for (such as lifting up to 50 lbs, climbing ladders, working in crawl spaces and attics), with or without reasonable accommodation?</legend>
+          <div class="opts"><label><input type="radio" name="essentialFunctions" value="Yes"> Yes</label><label><input type="radio" name="essentialFunctions" value="No"> No</label></div>
+        </fieldset>
+      </div>
+    </section>
+
+    <!-- ===== 4. SKILLS ===== -->
+    <section class="card">
+      <h3>4. Experience &amp; Certifications</h3>
+      <div class="grid">
+        <label class="f c3">Years of restoration / construction experience<input type="text" name="yearsExperience"></label>
+        <label class="f c3">Languages spoken<input type="text" name="languages" placeholder="e.g. English, Spanish"></label>
+        <fieldset class="c6">
+          <legend>IICRC certifications you hold</legend>
+          <div class="opts">
+            <label><input type="checkbox" name="certifications" value="WRT"> WRT (Water Restoration)</label>
+            <label><input type="checkbox" name="certifications" value="ASD"> ASD (Applied Structural Drying)</label>
+            <label><input type="checkbox" name="certifications" value="AMRT"> AMRT (Mold Remediation)</label>
+            <label><input type="checkbox" name="certifications" value="FSRT"> FSRT (Fire &amp; Smoke)</label>
+            <label><input type="checkbox" name="certifications" value="OCT"> OCT (Odor Control)</label>
+            <label><input type="checkbox" name="certifications" value="CCT"> CCT (Carpet Cleaning)</label>
+          </div>
+        </fieldset>
+        <label class="f c6">Other licenses, certifications or training (OSHA 10/30, EPA RRP, Xactimate, etc.)<input type="text" name="otherCerts"></label>
+        <label class="f c6">Tell us about your relevant skills and experience<textarea name="skills"></textarea></label>
+      </div>
+    </section>
+
+    <!-- ===== 5. EMPLOYMENT HISTORY ===== -->
+    <section class="card">
+      <h3>5. Employment History</h3>
+      <p class="hint">Start with your current or most recent employer. List up to three.</p>
+      <div id="employers"></div>
+    </section>
+
+    <!-- ===== 6. EDUCATION ===== -->
+    <section class="card">
+      <h3>6. Education</h3>
+      <div class="grid">
+        <fieldset class="c6">
+          <legend>Highest level completed</legend>
+          <div class="opts">
+            <label><input type="radio" name="educationLevel" value="Some high school"> Some high school</label>
+            <label><input type="radio" name="educationLevel" value="High school diploma / GED"> High school diploma / GED</label>
+            <label><input type="radio" name="educationLevel" value="Trade / vocational"> Trade / vocational</label>
+            <label><input type="radio" name="educationLevel" value="Some college"> Some college</label>
+            <label><input type="radio" name="educationLevel" value="College degree"> College degree</label>
+          </div>
+        </fieldset>
+        <label class="f c4">School / program name<input type="text" name="schoolName"></label>
+        <label class="f c2">City / State<input type="text" name="schoolLocation"></label>
+      </div>
+    </section>
+
+    <!-- ===== 7. REFERENCES ===== -->
+    <section class="card">
+      <h3>7. References</h3>
+      <p class="hint">Please list up to three professional references who are not related to you.</p>
+      <div id="references"></div>
+    </section>
+
+    <!-- ===== 8. CERTIFICATION & SIGNATURE ===== -->
+    <section class="card">
+      <h3>8. Applicant Certification &amp; Signature</h3>
+      <div class="legal">
+        <p>I certify that the information on this application is true and complete to the best of my knowledge. I understand that false or misleading information, or leaving out important facts, may result in my application being rejected or, if I am hired, my employment being ended.</p>
+        <p>I authorize Voda Cleaning &amp; Restoration of Tucson to contact my former employers and references listed above to verify the information I have provided.</p>
+        <p>I understand that this application is not a contract of employment. If hired, my employment will be "at will," meaning either the company or I may end the employment relationship at any time, with or without cause or notice.</p>
+        <p>Voda Cleaning &amp; Restoration of Tucson is an equal opportunity employer. All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, age, disability, veteran status, or any other status protected by law.</p>
+      </div>
+      <div class="grid">
+        <fieldset class="c6 no-print" data-required="Certification agreement">
+          <div class="opts"><label><input type="checkbox" name="agree" value="Yes"> <strong>I have read and agree to the statements above. <span style="color:var(--err)">*</span></strong></label></div>
+        </fieldset>
+        <label class="f c4">Signature (type your full legal name) <span class="req">*</span><input type="text" name="signature" required></label>
+        <label class="f c2">Date <span class="req">*</span><input type="text" name="signatureDate" placeholder="MM/DD/YYYY" required></label>
+      </div>
+    </section>
+
+    <div class="print-only" style="font-size:9pt;color:#555;margin-top:8px">
+      <strong>Office use only:</strong> Received ____/____/______ &nbsp; By ____________ &nbsp; Interview date ____/____/______ &nbsp; Decision ______________
+    </div>
+
+    <div class="toolbar no-print" style="justify-content:flex-end">
+      <button type="submit" class="btn" id="submitBtn" style="font-size:17px;padding:14px 28px">Submit Application</button>
+    </div>
+  </form>
+
+  <section class="card" id="thanks">
+    <h3>✅ Application received — thank you!</h3>
+    <p>We've received your application and will review it soon. If your experience is a good match, we'll call you to set up an interview.</p>
+    <p>Questions? Call us at <a href="tel:5205713897">520-571-3897</a>.</p>
+    <p><button type="button" class="btn secondary" onclick="window.print()">Print a copy for your records</button></p>
+  </section>
+
+  <footer>Voda Cleaning &amp; Restoration of Tucson · 1918 W Price St, Tucson, AZ 85705 · 520-571-3897 · myvoda.com/tucson-az</footer>
+</div>
+
+<script>
+/* ================== SETTINGS ==================
+   Paste your Google Apps Script Web App URL between the quotes
+   (Deploy > New deployment > Web app > copy the URL ending in /exec). */
+const SCRIPT_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+/* ============================================== */
+
+const DRAFT_KEY = "voda-application-draft-v1";
+
+// ---- Build repeated blocks (employers + references) ----
+function employerBlock(n){
+  return `<div class="sub"><h4>Employer ${n}</h4><div class="grid">
+    <label class="f c4">Company name<input type="text" name="emp${n}Company"></label>
+    <label class="f c2">Phone<input type="tel" name="emp${n}Phone"></label>
+    <label class="f c3">City / State<input type="text" name="emp${n}Location"></label>
+    <label class="f c3">Your job title<input type="text" name="emp${n}Title"></label>
+    <label class="f c2">Start (MM/YYYY)<input type="text" name="emp${n}Start"></label>
+    <label class="f c2">End (MM/YYYY or "Current")<input type="text" name="emp${n}End"></label>
+    <label class="f c2">Supervisor name<input type="text" name="emp${n}Supervisor"></label>
+    <fieldset class="c3"><legend>May we contact this employer?</legend><div class="opts">
+      <label><input type="radio" name="emp${n}Contact" value="Yes"> Yes</label>
+      <label><input type="radio" name="emp${n}Contact" value="No"> No</label></div></fieldset>
+    <label class="f c3">Reason for leaving<input type="text" name="emp${n}Reason"></label>
+    <label class="f c6">Main duties<textarea name="emp${n}Duties" style="min-height:56px"></textarea></label>
+  </div></div>`;
+}
+function referenceBlock(n){
+  return `<div class="grid" style="margin-top:${n===1?10:4}px">
+    <label class="f c2">Reference ${n} name<input type="text" name="ref${n}Name"></label>
+    <label class="f c2">Relationship<input type="text" name="ref${n}Relationship"></label>
+    <label class="f c1">Phone<input type="tel" name="ref${n}Phone"></label>
+    <label class="f c1">Years known<input type="text" name="ref${n}Years"></label>
+  </div>`;
+}
+document.getElementById("employers").innerHTML = [1,2,3].map(employerBlock).join("");
+document.getElementById("references").innerHTML = [1,2,3].map(referenceBlock).join("");
+
+const form = document.getElementById("appForm");
+const errbox = document.getElementById("errbox");
+
+// ---- Default today's date in the signature date ----
+function todayStr(){const d=new Date();return String(d.getMonth()+1).padStart(2,"0")+"/"+String(d.getDate()).padStart(2,"0")+"/"+d.getFullYear();}
+
+// ---- Collect form values (checkbox groups joined with commas) ----
+function collect(){
+  const data = {};
+  form.querySelectorAll("input,textarea").forEach(el=>{
+    if(!el.name) return;
+    if(el.type==="checkbox"){
+      if(!(el.name in data)) data[el.name]="";
+      if(el.checked) data[el.name] = data[el.name] ? data[el.name]+", "+el.value : el.value;
+    } else if(el.type==="radio"){
+      if(!(el.name in data)) data[el.name]="";
+      if(el.checked) data[el.name]=el.value;
+    } else data[el.name]=el.value.trim();
+  });
+  return data;
+}
+
+// ---- Save / restore a draft in this browser so nobody loses their work ----
+function saveDraft(){ try{ localStorage.setItem(DRAFT_KEY, JSON.stringify(collect())); }catch(e){} }
+function restoreDraft(){
+  let d=null; try{ d=JSON.parse(localStorage.getItem(DRAFT_KEY)||"null"); }catch(e){}
+  if(!d) return;
+  form.querySelectorAll("input,textarea").forEach(el=>{
+    if(!el.name || !(el.name in d) || el.name==="website") return;
+    if(el.type==="checkbox") el.checked = d[el.name].split(", ").includes(el.value);
+    else if(el.type==="radio") el.checked = d[el.name]===el.value;
+    else el.value = d[el.name];
+  });
+}
+function clearDraft(){ try{ localStorage.removeItem(DRAFT_KEY); }catch(e){} }
+
+// ---- Validation ----
+function validate(){
+  const missing=[];
+  form.querySelectorAll(".invalid").forEach(x=>x.classList.remove("invalid"));
+  form.querySelectorAll("input[required]").forEach(el=>{
+    if(!el.value.trim()){ el.classList.add("invalid"); missing.push(el.closest("label").childNodes[0].textContent.trim()); }
+  });
+  const email=form.email.value.trim();
+  if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ form.email.classList.add("invalid"); missing.push("A valid email address"); }
+  form.querySelectorAll("fieldset[data-required]").forEach(fs=>{
+    if(!fs.querySelector("input:checked")){ fs.classList.add("invalid"); missing.push(fs.dataset.required); }
+  });
+  return missing;
+}
+function showError(msg){ errbox.innerHTML=msg; errbox.style.display="block"; errbox.scrollIntoView({behavior:"smooth",block:"center"}); }
+
+// ---- Submit ----
+form.addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  errbox.style.display="none";
+  const missing=validate();
+  if(missing.length){ showError("Please complete the following:<br>• "+missing.join("<br>• ")); return; }
+  const data=collect();
+  if(data.website) return; // spam bot
+  const btn=document.getElementById("submitBtn");
+  btn.disabled=true; btn.textContent="Sending…";
+  try{
+    const res=await fetch(SCRIPT_URL,{method:"POST",body:new URLSearchParams(data)});
+    const out=await res.json();
+    if(!out.ok) throw new Error(out.error||"Unknown error");
+    clearDraft();
+    form.style.display="none";
+    document.querySelectorAll(".toolbar").forEach(t=>t.style.display="none");
+    document.getElementById("thanks").style.display="block";
+    window.scrollTo({top:0,behavior:"smooth"});
+  }catch(err){
+    console.error(err);
+    showError("Sorry — your application didn't go through. Your answers are saved on this device, so please try again in a minute. If it keeps happening, call us at 520-571-3897.");
+    btn.disabled=false; btn.textContent="Submit Application";
+  }
+});
+
+// ---- Print buttons ----
+document.getElementById("printFilled").onclick=()=>window.print();
+document.getElementById("printBlank").onclick=()=>{
+  const url=location.href.split("?")[0].split("#")[0]+"?print=blank";
+  const w=window.open(url,"_blank");
+  if(!w) location.href=url; // pop-up blocked: open in same tab
+};
+
+// ---- Startup ----
+const params=new URLSearchParams(location.search);
+if(params.get("print")==="blank"){
+  form.querySelector('[name=state]').value=""; // truly blank paper form
+  window.addEventListener("load",()=>setTimeout(()=>window.print(),400));
+}else{
+  restoreDraft();
+  if(!form.signatureDate.value) form.signatureDate.value=todayStr();
+  form.addEventListener("input",saveDraft);
+  form.addEventListener("change",saveDraft);
+}
+</script>
+</body>
+</html>
